@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "ujC6L8MzsQc=",
+  "success": true,
+  "projectFilePath": "D:\\Editors\\Source\\school\\csharp\\MemoryGame\\MemoryGame.csproj",
+  "expectedPackageFiles": [
+    "D:\\Editors\\Source\\school\\csharp\\.tools\\nuget\\communitytoolkit.mvvm\\8.4.0\\communitytoolkit.mvvm.8.4.0.nupkg.sha512"
+  ],
+  "logs": []
+}
