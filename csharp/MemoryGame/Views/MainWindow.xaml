@@ -131,28 +131,124 @@
             <Border.Effect>
                 <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.15" />
             </Border.Effect>
-            <StackPanel Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock Text="Gra Memory" FontSize="48" FontWeight="Bold"
-                           Foreground="#24334D" HorizontalAlignment="Center" />
-                <TextBlock Text="Znajdź wszystkie pary kart" Margin="0,8,0,32"
-                           FontSize="20" Foreground="#526078" HorizontalAlignment="Center" />
-                <TextBlock Text="Wybierz poziom trudności" Margin="0,0,0,8"
-                           FontSize="17" FontWeight="SemiBold" Foreground="#24334D" />
-                <ComboBox x:Name="StartDifficultyPicker" Height="42" Padding="10,0"
-                          FontSize="17"
-                          ItemsSource="{Binding Difficulties}" DisplayMemberPath="Name"
-                          SelectedItem="{Binding SelectedDifficulty}"
-                          AutomationProperties.AutomationId="StartDifficultyPicker" />
-                <Button Content="START" Height="48" Margin="0,24,0,0"
-                        Background="#37558C" Foreground="White" BorderBrush="#294370"
-                        FontSize="19" FontWeight="SemiBold"
-                        Command="{Binding StartGameCommand}"
-                        AutomationProperties.AutomationId="StartGameButton" />
-                <Button Content="HISTORIA" Height="42" Margin="0,12,0,0"
-                        FontSize="17" FontWeight="SemiBold"
-                        Command="{Binding ShowHistoryCommand}"
-                        AutomationProperties.AutomationId="HistoryButton" />
-            </StackPanel>
+            <Grid>
+                <Canvas IsHitTestVisible="False" Opacity="0.75">
+                    <Border Canvas.Left="105" Canvas.Top="55" Width="82" Height="108"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-18" /></Border.RenderTransform>
+                        <TextBlock Text="★" FontSize="42" Foreground="#EBA600"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Left="190" Canvas.Top="-18" Width="76" Height="100"
+                            Background="#DFF2E5" BorderBrush="#388354" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="12" /></Border.RenderTransform>
+                        <TextBlock Text="♥" FontSize="40" Foreground="#C84C66"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Right="105" Canvas.Top="48" Width="86" Height="112"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="22" /></Border.RenderTransform>
+                        <TextBlock Text="◆" FontSize="42" Foreground="#37558C"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Left="35" Canvas.Bottom="76" Width="78" Height="104"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="14" /></Border.RenderTransform>
+                        <TextBlock Text="☀" FontSize="38" Foreground="#EBA600"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Right="105" Canvas.Bottom="18" Width="82" Height="108"
+                            Background="#DFF2E5" BorderBrush="#388354" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-14" /></Border.RenderTransform>
+                        <TextBlock Text="♫" FontSize="40" Foreground="#205C37"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Left="250" Canvas.Bottom="-22" Width="76" Height="100"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-8" /></Border.RenderTransform>
+                        <TextBlock Text="☯" FontSize="38" Foreground="#37558C"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Right="230" Canvas.Top="-26" Width="74" Height="98"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-25" /></Border.RenderTransform>
+                        <TextBlock Text="☂" FontSize="38" Foreground="#388354"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Left="118" Canvas.Bottom="-30" Width="80" Height="106"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="18" /></Border.RenderTransform>
+                        <TextBlock Text="✿" FontSize="40" Foreground="#C84C66"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Right="35" Canvas.Top="205" Width="78" Height="102"
+                            Background="#DFF2E5" BorderBrush="#388354" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-20" /></Border.RenderTransform>
+                        <TextBlock Text="♣" FontSize="40" Foreground="#205C37"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Left="20" Canvas.Top="245" Width="76" Height="100"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-10" /></Border.RenderTransform>
+                        <TextBlock Text="●" FontSize="40" Foreground="#C84C66"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Left="330" Canvas.Top="35" Width="78" Height="104"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="16" /></Border.RenderTransform>
+                        <TextBlock Text="▲" FontSize="40" Foreground="#EBA600"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Right="120" Canvas.Bottom="-28" Width="76" Height="100"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="-22" /></Border.RenderTransform>
+                        <TextBlock Text="■" FontSize="38" Foreground="#37558C"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <Border Canvas.Right="20" Canvas.Top="345" Width="80" Height="106"
+                            Background="#FFFFFF" BorderBrush="#C7CED9" BorderThickness="2"
+                            CornerRadius="10" RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform><RotateTransform Angle="10" /></Border.RenderTransform>
+                        <TextBlock Text="☕" FontSize="38" Foreground="#8B5E3C"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </Canvas>
+                <StackPanel Width="360" Panel.ZIndex="1"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="Gra Memory" FontSize="48" FontWeight="Bold"
+                               Foreground="#24334D" HorizontalAlignment="Center" />
+                    <TextBlock Text="Znajdź wszystkie pary kart" Margin="0,8,0,32"
+                               FontSize="20" Foreground="#526078" HorizontalAlignment="Center" />
+                    <TextBlock Text="Wybierz poziom trudności" Margin="0,0,0,8"
+                               FontSize="17" FontWeight="SemiBold" Foreground="#24334D" />
+                    <ComboBox x:Name="StartDifficultyPicker" Height="42" Padding="10,0"
+                              FontSize="17"
+                              ItemsSource="{Binding Difficulties}" DisplayMemberPath="Name"
+                              SelectedItem="{Binding SelectedDifficulty}"
+                              AutomationProperties.AutomationId="StartDifficultyPicker" />
+                    <Button Content="START" Height="48" Margin="0,24,0,0"
+                            Background="#37558C" Foreground="White" BorderBrush="#294370"
+                            FontSize="19" FontWeight="SemiBold"
+                            Command="{Binding StartGameCommand}"
+                            AutomationProperties.AutomationId="StartGameButton" />
+                    <Button Content="HISTORIA" Height="42" Margin="0,12,0,0"
+                            FontSize="17" FontWeight="SemiBold"
+                            Command="{Binding ShowHistoryCommand}"
+                            AutomationProperties.AutomationId="HistoryButton" />
+                </StackPanel>
+            </Grid>
         </Border>
 
         <Border Grid.RowSpan="2" Panel.ZIndex="20" Background="#F3F5F8"
