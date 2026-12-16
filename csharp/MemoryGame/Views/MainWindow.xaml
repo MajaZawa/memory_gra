@@ -81,18 +81,14 @@
 
         <StackPanel>
             <TextBlock Text="Gra Memory" FontSize="28" FontWeight="SemiBold" Foreground="#24334D" />
-            <TextBlock Text="Znajdź wszystkie pary. Wybierz poziom i kliknij „Nowa gra”." Margin="0,4,0,16"
+            <TextBlock Text="Znajdź wszystkie pary kart." Margin="0,4,0,16"
                        Foreground="#526078" TextWrapping="Wrap" />
             <WrapPanel VerticalAlignment="Center">
-                <StackPanel Margin="0,0,14,10">
-                    <Label Content="_Poziom trudności" Target="{Binding ElementName=DifficultyPicker}" Padding="0,0,0,4" />
-                    <ComboBox x:Name="DifficultyPicker" Width="145" Height="34"
-                              AutomationProperties.AutomationId="DifficultyPicker"
-                              ItemsSource="{Binding Difficulties}" DisplayMemberPath="Name"
-                              SelectedItem="{Binding SelectedDifficulty}" />
-                </StackPanel>
-                <Button Content="_Nowa gra" Command="{Binding NewGameCommand}" Width="115" Height="34"
-                        AutomationProperties.AutomationId="NewGame"
+                <Button Content="_Restart" Command="{Binding RestartGameCommand}" Width="115" Height="34"
+                        AutomationProperties.AutomationId="RestartGame"
+                        Margin="0,0,24,10" VerticalAlignment="Bottom" />
+                <Button Content="_Menu" Command="{Binding ReturnToStartCommand}" Width="90" Height="34"
+                        AutomationProperties.AutomationId="ReturnToStart"
                         Margin="0,0,24,10" VerticalAlignment="Bottom" />
                 <StackPanel Margin="0,0,24,10" VerticalAlignment="Bottom">
                     <TextBlock Text="Ruchy" Foreground="#526078" />
@@ -127,6 +123,60 @@
                            TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.AutomationId="WinMessage" />
                 <Button Content="_Zamknij" Command="{Binding DismissWinMessageCommand}"
                         Width="100" Height="34" Margin="0,18,0,0" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.RowSpan="2" Panel.ZIndex="10" Background="#F3F5F8"
+                Visibility="{Binding IsStartScreenVisible, Converter={StaticResource BoolToVisibility}}">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20" ShadowDepth="0" Opacity="0.15" />
+            </Border.Effect>
+            <StackPanel Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Gra Memory" FontSize="48" FontWeight="Bold"
+                           Foreground="#24334D" HorizontalAlignment="Center" />
+                <TextBlock Text="Znajdź wszystkie pary kart" Margin="0,8,0,32"
+                           FontSize="20" Foreground="#526078" HorizontalAlignment="Center" />
+                <TextBlock Text="Wybierz poziom trudności" Margin="0,0,0,8"
+                           FontSize="17" FontWeight="SemiBold" Foreground="#24334D" />
+                <ComboBox x:Name="StartDifficultyPicker" Height="42" Padding="10,0"
+                          FontSize="17"
+                          ItemsSource="{Binding Difficulties}" DisplayMemberPath="Name"
+                          SelectedItem="{Binding SelectedDifficulty}"
+                          AutomationProperties.AutomationId="StartDifficultyPicker" />
+                <Button Content="START" Height="48" Margin="0,24,0,0"
+                        Background="#37558C" Foreground="White" BorderBrush="#294370"
+                        FontSize="19" FontWeight="SemiBold"
+                        Command="{Binding StartGameCommand}"
+                        AutomationProperties.AutomationId="StartGameButton" />
+                <Button Content="HISTORIA" Height="42" Margin="0,12,0,0"
+                        FontSize="17" FontWeight="SemiBold"
+                        Command="{Binding ShowHistoryCommand}"
+                        AutomationProperties.AutomationId="HistoryButton" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.RowSpan="2" Panel.ZIndex="20" Background="#F3F5F8"
+                Visibility="{Binding IsHistoryVisible, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel Width="620" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Historia gier" FontSize="32" FontWeight="Bold"
+                           Foreground="#24334D" HorizontalAlignment="Center" />
+                <Border Margin="0,20,0,0" Padding="14" BorderBrush="#C7CED9"
+                        BorderThickness="1" Background="White" CornerRadius="6">
+                    <ScrollViewer Height="280" VerticalScrollBarVisibility="Auto">
+                        <TextBlock Text="{Binding HistoryText}" FontSize="16"
+                                   Foreground="#24334D" TextWrapping="Wrap" />
+                    </ScrollViewer>
+                </Border>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                    <Button Content="WYCZYŚĆ HISTORIĘ" Height="42" Margin="0,0,12,0"
+                            Padding="12,0" FontSize="15" FontWeight="SemiBold"
+                            Command="{Binding ClearHistoryCommand}"
+                            AutomationProperties.AutomationId="ClearHistoryButton" />
+                    <Button Content="WRÓĆ" Width="140" Height="42"
+                            FontSize="17" FontWeight="SemiBold"
+                            Command="{Binding CloseHistoryCommand}"
+                            AutomationProperties.AutomationId="CloseHistoryButton" />
+                </StackPanel>
             </StackPanel>
         </Border>
     </Grid>

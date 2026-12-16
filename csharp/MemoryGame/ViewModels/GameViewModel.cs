@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Diagnostics;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -9,11 +10,18 @@ namespace MemoryGame.ViewModels;
 
 public partial class GameViewModel : ObservableObject, IDisposable
 {
+    private static readonly string HistoryFilePath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+        "MemoryGame",
+        "historia_gier.txt");
+
     private readonly DispatcherTimer gameTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly DispatcherTimer hideTimer = new() { Interval = TimeSpan.FromSeconds(1) };
     private readonly Stopwatch stopwatch = new();
     private readonly List<CardModel> selectedCards = new();
     private readonly Random random = new();
+    private bool hasGameStarted;
+    private bool gameHistorySaved;
     private readonly string[] symbols =
         { "★", "●", "▲", "■", "♥", "♦", "♣", "♠", "☀", "☂", "♫", "☕", "✿", "◆", "☯", "☾" };
 
@@ -22,6 +30,15 @@ public partial class GameViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     private Difficulty selectedDifficulty = Difficulty.All[0];
+
+    [ObservableProperty]
+    private bool isStartScreenVisible = true;
+
+    [ObservableProperty]
+    private bool isHistoryVisible;
+
+    [ObservableProperty]
+    private string historyText = "";
 
     [ObservableProperty]
     private int rows;
@@ -66,14 +83,88 @@ public partial class GameViewModel : ObservableObject, IDisposable
         InitializeGame(SelectedDifficulty);
     }
 
+    [RelayCommand]
+    private void RestartGame()
+    {
+        InitializeGame(SelectedDifficulty);
+    }
+
+    [RelayCommand]
+    private void StartGame()
+    {
+        InitializeGame(SelectedDifficulty);
+        IsStartScreenVisible = false;
+    }
+
+    [RelayCommand]
+    private void ReturnToStart()
+    {
+        gameTimer.Stop();
+        hideTimer.Stop();
+        stopwatch.Stop();
+        IsHistoryVisible = false;
+        IsStartScreenVisible = true;
+    }
+
+    [RelayCommand]
+    private void ShowHistory()
+    {
+        try
+        {
+            HistoryText = File.Exists(HistoryFilePath)
+                ? File.ReadAllText(HistoryFilePath)
+                : "Brak rozegranych gier.";
+        }
+        catch (IOException)
+        {
+            HistoryText = "Nie udało się odczytać historii gier.";
+        }
+        catch (UnauthorizedAccessException)
+        {
+            HistoryText = "Brak uprawnień do odczytania historii gier.";
+        }
+
+        IsHistoryVisible = true;
+    }
+
+    [RelayCommand]
+    private void CloseHistory()
+    {
+        IsHistoryVisible = false;
+    }
+
+    [RelayCommand]
+    private void ClearHistory()
+    {
+        try
+        {
+            if (File.Exists(HistoryFilePath))
+                File.Delete(HistoryFilePath);
+
+            HistoryText = "Historia została wyczyszczona.";
+        }
+        catch (IOException)
+        {
+            HistoryText = "Nie udało się wyczyścić historii gier.";
+        }
+        catch (UnauthorizedAccessException)
+        {
+            HistoryText = "Brak uprawnień do wyczyszczenia historii gier.";
+        }
+    }
+
     public void InitializeGame(Difficulty difficulty)
     {
+        SaveCurrentGameToHistory();
+
         // Zatrzymaj też poprzednie oczekiwanie na zakrycie kart.
         gameTimer.Stop();
         hideTimer.Stop();
         stopwatch.Reset();
         selectedCards.Clear();
         Cards.Clear();
+        hasGameStarted = false;
+        gameHistorySaved = false;
 
         SelectedDifficulty = difficulty;
         Rows = difficulty.Rows;
@@ -121,6 +212,7 @@ public partial class GameViewModel : ObservableObject, IDisposable
 
         if (!stopwatch.IsRunning)
         {
+            hasGameStarted = true;
             stopwatch.Start();
             gameTimer.Start();
         }
@@ -156,6 +248,37 @@ public partial class GameViewModel : ObservableObject, IDisposable
             IsGameWon = true;
             WinMessage = $"Wygrałeś! Czas: {ElapsedText}, ruchy: {MoveCount}";
             IsWinMessageVisible = true;
+            SaveCurrentGameToHistory();
+        }
+    }
+
+    private void SaveCurrentGameToHistory()
+    {
+        if (!hasGameStarted || gameHistorySaved)
+            return;
+
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(HistoryFilePath)!);
+
+            if (!File.Exists(HistoryFilePath))
+            {
+                File.WriteAllText(HistoryFilePath, "Historia gier Memory\r\n====================\r\n");
+            }
+
+            var result = IsGameWon ? "WYGRANA" : "PRZEGRANA";
+            var entry = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} | Poziom: {SelectedDifficulty.Name} | " +
+                        $"Czas: {ElapsedText} | Ruchy: {MoveCount} | Wynik: {result}{Environment.NewLine}";
+            File.AppendAllText(HistoryFilePath, entry);
+            gameHistorySaved = true;
+        }
+        catch (IOException)
+        {
+            // Brak możliwości zapisu historii nie powinien przerywać gry.
+        }
+        catch (UnauthorizedAccessException)
+        {
+            // Brak uprawnień do pliku nie powinien przerywać gry.
         }
     }
 
@@ -180,6 +303,7 @@ public partial class GameViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        SaveCurrentGameToHistory();
         gameTimer.Stop();
         hideTimer.Stop();
         stopwatch.Stop();
