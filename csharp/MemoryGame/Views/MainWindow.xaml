@@ -121,8 +121,12 @@
             <StackPanel>
                 <TextBlock Text="{Binding WinMessage}" FontSize="22" FontWeight="SemiBold"
                            TextWrapping="Wrap" TextAlignment="Center" AutomationProperties.AutomationId="WinMessage" />
-                <Button Content="_Zamknij" Command="{Binding DismissWinMessageCommand}"
-                        Width="100" Height="34" Margin="0,18,0,0" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+                    <Button Content="_Zamknij" Command="{Binding DismissWinMessageCommand}"
+                            Width="100" Height="34" Margin="0,0,10,0" />
+                    <Button Content="_Menu" Command="{Binding ReturnToStartCommand}"
+                            Width="100" Height="34" AutomationProperties.AutomationId="WinMenuButton" />
+                </StackPanel>
             </StackPanel>
         </Border>
 
@@ -233,7 +237,7 @@
                                FontSize="20" Foreground="#526078" HorizontalAlignment="Center" />
                     <TextBlock Text="Wybierz poziom trudności" Margin="0,0,0,8"
                                FontSize="17" FontWeight="SemiBold" Foreground="#24334D" />
-                    <ComboBox x:Name="StartDifficultyPicker" Height="42" Padding="10,0"
+                    <ComboBox x:Name="DifficultyPicker" Height="42" Padding="10,0"
                               FontSize="17"
                               ItemsSource="{Binding Difficulties}" DisplayMemberPath="Name"
                               SelectedItem="{Binding SelectedDifficulty}"
@@ -243,10 +247,6 @@
                             FontSize="19" FontWeight="SemiBold"
                             Command="{Binding StartGameCommand}"
                             AutomationProperties.AutomationId="StartGameButton" />
-                    <Button Content="HISTORIA" Height="42" Margin="0,12,0,0"
-                            FontSize="17" FontWeight="SemiBold"
-                            Command="{Binding ShowHistoryCommand}"
-                            AutomationProperties.AutomationId="HistoryButton" />
                 </StackPanel>
             </Grid>
         </Border>
@@ -275,5 +275,35 @@
                 </StackPanel>
             </StackPanel>
         </Border>
+
+        <Grid Grid.RowSpan="2" Panel.ZIndex="30" HorizontalAlignment="Right" VerticalAlignment="Top"
+              Margin="0,14,14,0">
+            <StackPanel>
+                <Button Command="{Binding ToggleProfileMenuCommand}" Padding="8,5"
+                        Background="White" BorderBrush="#C7CED9" BorderThickness="1"
+                        AutomationProperties.AutomationId="ProfileButton">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="32" Height="32" CornerRadius="16" Background="#37558C">
+                            <TextBlock Text="{Binding PlayerInitial}"
+                                       Foreground="White" FontSize="17" FontWeight="Bold"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="{Binding SelectedPlayer}" Margin="8,0,2,0"
+                                   VerticalAlignment="Center" Foreground="#24334D" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Button>
+                <Border Background="White" BorderBrush="#C7CED9" BorderThickness="1"
+                        Margin="0,5,0,0" Padding="6" Visibility="{Binding IsProfileMenuVisible, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <Button Content="Zmień profil" Click="ChangeProfile_Click"
+                                HorizontalContentAlignment="Left" Padding="10,6"
+                                AutomationProperties.AutomationId="ChangeProfileButton" />
+                        <Button Content="Historia" Command="{Binding ShowHistoryCommand}"
+                                HorizontalContentAlignment="Left" Padding="10,6"
+                                AutomationProperties.AutomationId="ProfileHistoryButton" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>
